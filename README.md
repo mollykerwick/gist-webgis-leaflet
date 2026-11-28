@@ -1,6 +1,12 @@
 # GIST 604B – WebGIS & Full-Stack Orchestration
 Repository for building an interactive web mapping application using HTML, CSS, JavaScript, and Leaflet.
 
+## Data
+
+ - Traffic event point data: https://azgeo-data-hub-agic.hub.arcgis.com/datasets/bbbc856916104f7fb20cae59638c8bf0/about
+ - Highway line data: https://azgeo-data-hub-agic.hub.arcgis.com/datasets/71f2e061d9b54a8aaac5470df878f28c/about
+ - BLM Travel Plans polygon data: https://azgeo-data-hub-agic.hub.arcgis.com/datasets/1e81763db5484d5bb656ac8ffef8c006/explore?layer=1&location=34.182050%2C-111.971750%2C7
+
 ## Repository Structure
     .
     ├── data/
