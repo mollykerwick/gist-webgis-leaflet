@@ -5,7 +5,25 @@
 // Create Leaflet map
 const map = L.map('map').setView([32.2226, -110.97], 12);
 
+
+// ============== Add a Basemap ===============
+
 // Add basemap
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     attribution: '&copy; OpenStreetMap contributers'
 }).addTo(map);
+
+// ========= Add & customize controls ==========
+
+// Zoom controls
+map.zoomControl.setPosition('topright');
+
+// Scale bar
+L.control.scale().addTo(map);
+
+
+// ========== Create Layer Groups ==============
+
+const lineLayer = L.layerGroup().addTo(map);
+const pointLayer = L.layerGroup().addTo(map);
+const polygonLayer = L.layerGroup().addTo(map);
