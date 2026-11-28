@@ -22,8 +22,41 @@ map.zoomControl.setPosition('topright');
 L.control.scale().addTo(map);
 
 
-// ========== Create Layer Groups ==============
+// ============ Create Layer Groups ==============
 
 const lineLayer = L.layerGroup().addTo(map);
 const pointLayer = L.layerGroup().addTo(map);
 const polygonLayer = L.layerGroup().addTo(map);
+
+// toggle layers UI
+L.control.layers(null, {
+    'Traffic Incidents': pointLayer,
+    'Highways': lineLayer,
+    'BLM Plans': polygonLayer
+}).addTo(map);
+
+
+// ============== Load Point Data =================
+fetch('data/ADOT_Traffic_Events.geojson')
+.then(res => res.json())
+.then(data => {L.geoJSON(data, {
+    
+    // Style points as circle markers
+    pointToLayer: function(feature, latlng) {
+        return L.circleMarker(latlng, {
+            radius: 6,
+            fillColor: '#d95f02',
+            color: '#ffffff',
+            weight: 1,
+            fillOpacity: 0.9
+        });
+    },
+
+    // Add popups
+    onEachFeature: function(feature, layer) {
+        const name = feature.properties.name || 'Traffic Incident';
+        layer.bindPopup(`<strong>${name}</strong>`);
+    }
+}).addTo(pointLayer);
+})
+.catch(err => console.error('Error loading traffic incidents', err));
