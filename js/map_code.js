@@ -60,3 +60,21 @@ fetch('data/ADOT_Traffic_Events.geojson')
 }).addTo(pointLayer);
 })
 .catch(err => console.error('Error loading traffic incidents', err));
+
+
+// ================ Load Line Data ======================
+
+fetch('data/ADOT_NationalHighwaySystem_2023_-1275475527542253083.geojson')
+.then(res => res.json())
+.then(data => {L.geoJSON(data, {
+
+    // Style lines
+    style: function(feature) {
+        return {
+            color: '#1b9e77',
+            weight: 3
+        };
+    },
+}).addTo(lineLayer);
+})
+.catch(err => console.error('Error loading cycleways:', err));
