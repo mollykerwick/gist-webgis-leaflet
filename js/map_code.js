@@ -78,3 +78,26 @@ fetch('data/ADOT_NationalHighwaySystem_2023_-1275475527542253083.geojson')
 }).addTo(lineLayer);
 })
 .catch(err => console.error('Error loading cycleways:', err));
+
+// ================ Load Polygon Data ===================
+
+fetch('data/BLM_AZ_Travel_Management_Plans_(Polygon).geojson')
+.then(res => res.json())
+.then(data => {
+
+    // Add polygon and immediately fit display to bounds
+    map.fitBounds(
+        L.geoJSON(data, {
+            style: function() {
+                return {
+                    color: '#7570b3',
+                    weight: 3,
+                    fill: false
+                };
+            }
+        })
+        .addTo(polygonLayer)
+        .getBounds()
+    );
+})
+.catch(err => console.error('Error loading boundary:', err));
