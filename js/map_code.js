@@ -53,8 +53,8 @@ fetch('data/ADOT_Traffic_Events.geojson')
     },
 
     // Add popups
-    onEachFeature: function(feature, layer) {
-        const name = feature.properties.name || 'Traffic Incident';
+    onEachFeature: function(features, layer) {
+        const name = features.properties.Severity || 'Severity Unknown';
         layer.bindPopup(`<strong>${name}</strong>`);
     }
 }).addTo(pointLayer);
