@@ -24,8 +24,8 @@ L.control.scale().addTo(map);
 
 // ============ Create Layer Groups ==============
 
-const lineLayer = L.layerGroup().addTo(map);
 const pointLayer = L.layerGroup().addTo(map);
+const lineLayer = L.layerGroup().addTo(map);
 const polygonLayer = L.layerGroup().addTo(map);
 
 // toggle layers UI
