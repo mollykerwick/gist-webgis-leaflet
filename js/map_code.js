@@ -3,7 +3,7 @@
 // ============== Initialize Map ===============
 
 // Create Leaflet map
-const map = L.map('map').setView([34.125902, -111.681571], 4);
+const map = L.map('map').setView([34.125902, -111.681571], 4.7);
 
 
 // ============== Add a Basemap ===============
