@@ -84,7 +84,7 @@ fetch('data/ADOT_Traffic_Events.geojson')
     // Style points as circle markers
     pointToLayer: function(feature, latlng) {
         return L.circleMarker(latlng, {
-            radius: 4,
+            radius: 5,
             fillColor: '#d95f02',
             color: '#ffffff',
             weight: 1,
