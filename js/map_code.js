@@ -32,7 +32,7 @@ const polygonLayer = L.layerGroup().addTo(map);
 L.control.layers(null, {
     'Traffic Incidents': pointLayer,
     'Highways': lineLayer,
-    'BLM Plans': polygonLayer
+    'Urbanized Areas': polygonLayer
 }).addTo(map);
 
 // ================ Load Line Data ======================
@@ -54,7 +54,7 @@ fetch('data/ADOT_NationalHighwaySystem_2023_-1275475527542253083.geojson')
 
 // ================ Load Polygon Data ===================
 
-fetch('data/BLM_AZ_Travel_Management_Plans_(Polygon).geojson')
+fetch('data/UZA_2023_gdb.geojson')
 .then(res => res.json())
 .then(data => {
 
@@ -84,7 +84,7 @@ fetch('data/ADOT_Traffic_Events.geojson')
     // Style points as circle markers
     pointToLayer: function(feature, latlng) {
         return L.circleMarker(latlng, {
-            radius: 6,
+            radius: 4,
             fillColor: '#d95f02',
             color: '#ffffff',
             weight: 1,
