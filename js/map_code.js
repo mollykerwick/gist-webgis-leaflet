@@ -35,33 +35,6 @@ L.control.layers(null, {
     'BLM Plans': polygonLayer
 }).addTo(map);
 
-
-// ============== Load Point Data =================
-fetch('data/ADOT_Traffic_Events.geojson')
-.then(res => res.json())
-.then(data => {L.geoJSON(data, {
-    
-    // Style points as circle markers
-    pointToLayer: function(feature, latlng) {
-        return L.circleMarker(latlng, {
-            radius: 6,
-            fillColor: '#d95f02',
-            color: '#ffffff',
-            weight: 1,
-            fillOpacity: 0.9
-        });
-    },
-
-    // Add popups
-    onEachFeature: function(features, layer) {
-        const name = features.properties.Severity || 'Severity Unknown';
-        layer.bindPopup(`<strong>${name}</strong>`);
-    }
-}).addTo(pointLayer);
-})
-.catch(err => console.error('Error loading traffic incidents', err));
-
-
 // ================ Load Line Data ======================
 
 fetch('data/ADOT_NationalHighwaySystem_2023_-1275475527542253083.geojson')
@@ -92,7 +65,8 @@ fetch('data/BLM_AZ_Travel_Management_Plans_(Polygon).geojson')
                 return {
                     color: '#7570b3',
                     weight: 3,
-                    fill: false
+                    fill: true,
+                    fillOpacity: 0.2
                 };
             }
         })
@@ -101,3 +75,30 @@ fetch('data/BLM_AZ_Travel_Management_Plans_(Polygon).geojson')
     );
 })
 .catch(err => console.error('Error loading boundary:', err));
+
+// ============== Load Point Data =================
+fetch('data/ADOT_Traffic_Events.geojson')
+.then(res => res.json())
+.then(data => {L.geoJSON(data, {
+    
+    // Style points as circle markers
+    pointToLayer: function(feature, latlng) {
+        return L.circleMarker(latlng, {
+            radius: 6,
+            fillColor: '#d95f02',
+            color: '#ffffff',
+            weight: 1,
+            fillOpacity: 0.9
+        });
+    },
+
+    // Add popups
+    onEachFeature: function(features, layer) {
+        const name = features.properties.Severity || 'Severity Unknown';
+        layer.bindPopup(`<strong>${name}</strong>`);
+    }
+}).addTo(pointLayer);
+})
+.catch(err => console.error('Error loading traffic incidents', err));
+
+
