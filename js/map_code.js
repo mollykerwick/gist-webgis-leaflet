@@ -101,4 +101,6 @@ fetch('data/ADOT_Traffic_Events.geojson')
 })
 .catch(err => console.error('Error loading traffic incidents', err));
 
+polygonLayer.bringToBack();
+lineLayer.bringToBack();
 pointLayer.bringToFront();
