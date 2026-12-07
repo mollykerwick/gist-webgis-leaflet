@@ -30,9 +30,9 @@ const pointLayer = L.layerGroup().addTo(map);
 
 // toggle layers UI
 L.control.layers(null, {
-    'Traffic Incidents': pointLayer,
     'Highways': lineLayer,
-    'Urbanized Areas': polygonLayer
+    'Urbanized Areas': polygonLayer,
+    'Traffic Incidents': pointLayer
 }).addTo(map);
 
 // ================ Load Line Data ======================
