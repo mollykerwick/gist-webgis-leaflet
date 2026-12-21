@@ -2,7 +2,7 @@
 
 ## Project Description
 
-This is an interactive web map of traffic incidents in Arizona in 2023 deployed using Github Pages. It includes census defined urbanized areas as polygons, and ADOT highways as line data. Traffic incidents are stored as point data are labeled with their severity. The map is built in `map_code.js` using Leaflet, and the base map is from OpenStreetMap.
+This is an interactive web map of traffic incidents in Arizona in 2023 deployed using Github Pages. It includes census defined urbanized areas as polygons, and ADOT highways as line data. Traffic incidents are stored as point data and are labeled with their severity. The map is built in `map_code.js` using Leaflet, and the base map is from OpenStreetMap.
 
 ## Tools and Technologies
 
