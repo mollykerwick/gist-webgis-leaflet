@@ -1,47 +1,29 @@
-# [Project Title]
-
-**Student:** Molly Kerwick
-
-**Course:** GIST 604B – Open Source GIS
-
-**Module:** [MODULE NUMBER AND NAME]
-
-**University of Arizona**
+# Arizona 2023 Traffic Incidents Web Map
 
 ## Project Description
-[2–3 sentences describing what this project is about and what you built or analyzed.]
+
+This is an interactive web map of traffic incidents in Arizona in 2023 deployed using Github Pages. It includes census defined urbanized areas as polygons, and ADOT highways as line data. Traffic incidents are stored as point data are labeled with their severity. The map is built in `map_code.js` using Leaflet, and the base map is from OpenStreetMap.
 
 ## Tools and Technologies
-- [Tool 1, e.g. QGIS, PostGIS, GeoPandas, Leaflet]
-- [Tool 2]
-- [Tool 3]
 
-## What I Did
-[3–5 bullet points summarizing the key tasks completed in this assignment.]
+- JavaScript/CSS/HTML
+- [Leaflet](https://leafletjs.com/)
+- [OpenStreetMap](https://www.openstreetmap.org/about)
 
 ## How to View / Run
-[Instructions for viewing the project. For example:
-- Link to live GitHub Pages site (if applicable)
-- How to run a Python script
-- How to open the map]
 
-## Repository Structure
-[Brief description of folders and key files]
-
-
-
-
-# GIST 604B – WebGIS & Full-Stack Orchestration
-Repository for building an interactive web mapping application using HTML, CSS, JavaScript, and Leaflet.
+- The map is hosted using Github Pages and can be found [here](https://mollykerwick.github.io/gist-webgis-leaflet/). If the point data do not render as the top layer, use the layer tool in the top right corner of the map to toggle off and on "Traffic Incidents". This will make the point layer load on top.
 
 ## Data
 
- - Traffic event point data: https://azgeo-data-hub-agic.hub.arcgis.com/datasets/bbbc856916104f7fb20cae59638c8bf0/about
- - Highway line data: https://azgeo-data-hub-agic.hub.arcgis.com/datasets/71f2e061d9b54a8aaac5470df878f28c/about
- - Urbanized census area data: https://azgeo-data-hub-agic.hub.arcgis.com/datasets/c3205f801793477194c207e70753e69b/about
- - [RETIRED] BLM Travel Plans polygon data: https://azgeo-data-hub-agic.hub.arcgis.com/datasets/1e81763db5484d5bb656ac8ffef8c006/explore?layer=1&location=34.182050%2C-111.971750%2C7
+All data are free to download from the AZGeo Arizona geospatial data collective platform.
+
+ - Traffic event point data: [ADOT Traffic Events](https://azgeo-data-hub-agic.hub.arcgis.com/datasets/bbbc856916104f7fb20cae59638c8bf0/about)
+ - Highway line data: [ADOT 2023 National Highway System (NHS)](https://azgeo-data-hub-agic.hub.arcgis.com/datasets/71f2e061d9b54a8aaac5470df878f28c/about)
+ - Urbanized census polygon data: [Arizona Urbanized Areas, Adjusted, 2023](https://azgeo-data-hub-agic.hub.arcgis.com/datasets/c3205f801793477194c207e70753e69b/about)
 
 ## Repository Structure
+
     .
     ├── data/
     │   ├── your_point_layer.geojson
@@ -58,8 +40,6 @@ Repository for building an interactive web mapping application using HTML, CSS, 
     └── README.md
 
 ## Notes
-- Replace the placeholder filenames in `data/`, `js/`, and `css/` with your own files.
-- All GeoJSON datasets must be in WGS84 (EPSG:4326) and placed in the `data/` folder.
-- Run `npm install` to install dependencies and `npm start` to launch the local development server.
-- Open `http://localhost:8080` in your browser to preview your map during development.
-- The final web map is published using GitHub Pages.
+
+- GeoJSON datasets are in WGS84 (EPSG:4326) and are located in the `data/` folder.
+- Project layout from the University of Arizona, GIST 604B – Open Source GIS
